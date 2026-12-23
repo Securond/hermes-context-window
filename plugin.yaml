@@ -1,0 +1,24 @@
+name: context-window
+label: Context Window
+version: "1.0.0"
+author: Securond
+license: MIT
+homepage: https://github.com/Securond/hermes-context-window
+description: >
+  OpenCode-style context window breakdown for Hermes Desktop: an icon in the
+  top-right corner of the chat opens a panel with the window fill percent and
+  tokens, prompt-cache hit rate, a treemap, per-turn growth bars and two
+  category groups — "Session" (terminal, reasoning, files, images, messages,
+  other tools, skills, subagents) and "Settings & rules" (system prompt, tool
+  definitions, rules, MCP, memory). The conversation part is estimated from the
+  session transcript in state.db (read-only) and scaled to the provider's
+  measured prompt tokens. Desktop UI (desktop/plugin.js) plus a read-only web
+  backend (dashboard/plugin_api.py); no agent tools, hooks, network calls or
+  credentials.
+requires_hermes: ">=1.0.8"
+tags: [desktop, context, tokens, usage, opencode]
+# UI-only plugin: dashboard/plugin_api.py serves the read-only breakdown route
+# under /api/plugins/context-window/, register() intentionally registers no
+# tools or hooks.
+provides_tools: []
+provides_hooks: []
